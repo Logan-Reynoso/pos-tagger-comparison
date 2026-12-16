@@ -1,14 +1,25 @@
 # POS Tagger Comparison
 
-The same word can be a noun or a verb. Give two taggers the same tokens, then see when they agree and where they differ from a hand label.
+Why is **record** a verb in “We record songs” but a noun in “A record skips”? Give two part-of-speech taggers the same tokens and see where using context changes the answer.
 
-```sh
-python3 taggers.py "We record the score."
+## Try it
+
+Python 3.11 or newer. No dependencies for the built-in demo.
+
+~~~sh
+python3 taggers.py "We record songs."
+python3 taggers.py "A record skips."
 python3 taggers.py --evaluate
-python3 -B -m unittest -v
-```
+~~~
 
-Python 3.11+, no dependencies for the default demo. The contextual demo fits lookup counts by previous token with a lexical fallback and a small modal-verb rule; this is not a production English tagger. Gold matches and model agreement are separate. The miniature invented train and evaluation sets are useful for regression tests, not model rankings. Punctuation counts as a token; agreement measures identical labels, not which tagger is correct. Gold scores use a fixed hand-label convention and are sensitive to legitimate ambiguity. In the earlier group project I prepared samples and built the tokenization and NLTK/Stanford tagging passes. This standalone demo uses new implementations and examples. It does not include the original models, submission, or the teammate's chart parser. The NLTK adapter was verified; the optional Stanford adapter was not run end to end.
+| Sentence | Word-only tagger | Context tagger |
+| --- | --- | --- |
+| We record songs. | NN (noun) | VBP (verb) |
+| A record skips. | NN (noun) | NN (noun) |
+
+Both columns show the tag for **record**. Agreement isn't accuracy: both taggers can agree and still be wrong. The built-in examples are synthetic, so this is a comparison demo, not an English-language benchmark.
+
+On the original team project, I prepared evaluation samples and worked on tokenization and the NLTK/Stanford comparison. This demo uses its own code and examples. Run **python3 -B -m unittest -v** for the checks. NLTK was verified separately; the optional Stanford adapter was not run end to end.
 
 ## Optional: original pair of tagger families
 
